@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SIDPLUS — Скоростные ПВХ-ворота SHTROMAT | Вариант 2</title>
+  <meta name="description" content="Скоростные ПВХ-ворота SHTROMAT для производства, складов, автомоек и холодильных камер. Подбор, поставка, монтаж и сервис." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0F1214;
+      --bg-elev:#161A1E;
+      --bg-elev-2:#1C2227;
+      --ink:#F2F5F4;
+      --muted:#9AA5A1;
+      --line:#2A3238;
+      --line-light:#3A444B;
+      --accent:#FF6A3D;
+      --accent-soft:rgba(255,106,61,.12);
+      --ok:#A7E06A;
+      --radius:14px;
+      --container:1280px;
+      --t:220ms cubic-bezier(.2,.8,.2,1);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; font-family:"Nunito",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--ink); background:var(--bg); line-height:1.45; overflow-x:clip;
+    }
+    img{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    button,input,select,textarea{font:inherit}
+    .container{width:min(var(--container), calc(100% - 48px)); margin:0 auto}
+    .btn{
+      display:inline-flex; align-items:center; gap:10px; padding:14px 24px; border-radius:10px;
+      border:1px solid transparent; font-weight:700; font-size:15px; cursor:pointer; transition:all var(--t); white-space:nowrap;
+    }
+    .btn-primary{background:var(--accent); color:#111;}
+    .btn-primary:hover{transform:translateY(-2px); box-shadow:0 12px 28px rgba(255,106,61,.28); filter:brightness(1.05)}
+    .btn-ghost{background:transparent; border-color:#556068; color:var(--ink)}
+    .btn-ghost:hover{border-color:#8A969E; background:rgba(255,255,255,.04)}
+    .eyebrow{
+      display:inline-flex; align-items:center; gap:12px; font-size:12px; font-weight:700;
+      letter-spacing:.14em; text-transform:uppercase; color:#C9D2CE; margin-bottom:20px;
+    }
+    .eyebrow::before{content:""; width:34px; height:2px; background:var(--accent); border-radius:2px; flex-shrink:0}
+    h1,h2,h3,h4{margin:0; letter-spacing:-0.02em}
+    h1{font-size:clamp(40px,5.6vw,78px); line-height:.98; font-weight:800; letter-spacing:-0.035em}
+    h2{font-size:clamp(30px,3.8vw,54px); line-height:1.05; font-weight:800}
+    h3{font-size:22px; line-height:1.2; font-weight:750}
+    p{margin:0}
+    .muted{color:var(--muted)}
+    .section{padding:96px 0}
+
+    /* Header */
+    .site-header{
+      position:sticky; top:0; z-index:100; background:rgba(15,18,20,.84);
+      backdrop-filter:blur(14px) saturate(120%); border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .header-row{min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:24px}
+    .brand{display:flex; align-items:center; gap:12px; flex-shrink:0}
+    .brand-mark{
+      width:40px; height:40px; border:1px solid #4A555D; color:var(--accent); border-radius:10px;
+      display:grid; place-items:center; font-weight:800; font-size:15px; background:rgba(255,106,61,.06);
+    }
+    .brand-name{font-size:22px; font-weight:800; letter-spacing:-.01em; line-height:1}
+    .brand-name span{color:#8F9A96; font-weight:600}
+    .brand-sub{font-size:10px; color:#8F9A96; font-weight:700; letter-spacing:.12em; margin-top:4px; text-transform:uppercase}
+    .nav{display:flex; align-items:center; gap:26px}
+    .nav a{font-size:14px; font-weight:600; color:#C8D1CD; padding:8px 0; transition:color var(--t)}
+    .nav a:hover{color:#fff}
+    .header-right{display:flex; align-items:center; gap:20px}
+    .header-phone{text-align:right}
+    .header-phone a{font-size:16px; font-weight:800; display:block; letter-spacing:-.01em}
+    .header-phone small{font-size:11px; color:#8F9A96; font-weight:600; letter-spacing:.02em}
+    .mobile-phone{display:none;font-weight:800;font-size:15px;letter-spacing:-.01em;white-space:nowrap;color:var(--ink);}
+    .menu-toggle{
+      display:none; width:46px; height:46px; border-radius:10px; border:1px solid var(--line-light);
+      background:transparent; align-items:center; justify-content:center; cursor:pointer; flex-direction:column; gap:5px; padding:0;
+    }
+    .menu-toggle span{width:20px; height:2px; background:#fff; border-radius:2px}
+
+    /* Hero */
+    .hero{position:relative; padding:34px 0 0; border-bottom:1px solid var(--line); overflow:clip}
+    .hero::before{
+      content:""; position:absolute; inset:0; pointer-events:none;
+      background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 70% 70% at 60% 30%, black 30%, transparent 100%);
+    }
+    .hero-grid{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:24px; align-items:stretch; min-height:660px; position:relative}
+    .hero-copy{padding:52px 0 48px; max-width:720px; display:flex; flex-direction:column; justify-content:center}
+    .hero-copy .lead{margin-top:28px; font-size:18px; line-height:1.8; color:#B8C3BE; max-width:600px}
+    .hero-actions{margin-top:36px; display:flex; gap:14px; flex-wrap:wrap; align-items:center}
+    .hero-specs{
+      margin-top:44px; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:0;
+      border:1px solid var(--line); border-radius:14px; overflow:hidden; background:rgba(255,255,255,.02);
+      max-width:680px;
+    }
+    .spec{padding:18px 20px; border-right:1px solid var(--line)}
+    .spec:last-child{border-right:0}
+    .spec .k{font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#8F9A96; margin-bottom:8px}
+    .spec .v{font-size:20px; font-weight:800; color:#F3F6F5; letter-spacing:-.01em}
+    .spec .v span{color:var(--accent)}
+    .hero-visual{position:relative; min-height:560px; padding:24px 0 24px 0}
+    .hero-frame{
+      position:absolute; inset:24px 0 24px 0; border-radius:22px; overflow:hidden;
+      border:1px solid #3A434A; background:#1A1F23;
+    }
+    .hero-frame img{width:100%; height:100%; object-fit:cover; filter:saturate(.15) brightness(.72) contrast(1.08)}
+    .hero-frame::after{
+      content:""; position:absolute; inset:0;
+      background:linear-gradient(180deg, rgba(15,18,20,.1) 0%, rgba(15,18,20,.05) 35%, rgba(15,18,20,.72) 100%);
+    }
+    .hero-overlay{
+      position:absolute; left:28px; right:28px; bottom:48px; z-index:2;
+      display:flex; justify-content:space-between; align-items:flex-end; gap:20px; flex-wrap:wrap;
+    }
+    .hero-tag{
+      display:inline-flex; align-items:center; gap:10px; padding:10px 14px; border-radius:10px;
+      background:rgba(15,18,20,.55); border:1px solid rgba(255,255,255,.14); backdrop-filter:blur(8px);
+      font-size:13px; font-weight:700; color:#EEF2F0;
+    }
+    .hero-tag .dot{width:8px; height:8px; border-radius:50%; background:var(--ok); box-shadow:0 0 0 4px rgba(167,224,106,.12)}
+    .hero-panel{
+      background:rgba(22,26,30,.88); border:1px solid rgba(255,255,255,.12); backdrop-filter:blur(10px);
+      padding:18px 20px; border-radius:14px; min-width:240px;
+    }
+    .hero-panel .label{font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#9AA5A1; margin-bottom:8px}
+    .hero-panel .big{font-size:18px; font-weight:800; line-height:1.35}
+    .hero-panel .big span{color:var(--accent)}
+    .corner{
+      position:absolute; width:22px; height:22px; border-color:var(--accent); border-style:solid; z-index:3; opacity:.9;
+    }
+    .corner.tl{top:44px; left:20px; border-width:2px 0 0 2px}
+    .corner.br{bottom:44px; right:20px; border-width:0 2px 2px 0}
+
+    /* Marquee benefits */
+    .benefits{border-bottom:1px solid var(--line); background:#13171A}
+    .benefits-grid{display:grid; grid-template-columns:repeat(4,1fr)}
+    .benefit{padding:24px 24px; border-right:1px solid var(--line); display:flex; gap:16px; align-items:flex-start}
+    .benefit:last-child{border-right:0}
+    .benefit-icon{
+      width:42px; height:42px; border-radius:10px; background:var(--accent-soft); color:var(--accent);
+      display:grid; place-items:center; flex-shrink:0; border:1px solid rgba(255,106,61,.18);
+    }
+    .benefit-icon svg{width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:1.8}
+    .benefit h4{font-size:15px; font-weight:750; margin-bottom:5px; color:#F0F3F2}
+    .benefit p{font-size:13px; color:var(--muted); line-height:1.65}
+
+    /* Products */
+    .section-head{display:flex; justify-content:space-between; align-items:flex-end; gap:32px; margin-bottom:42px; flex-wrap:wrap}
+    .section-head p{max-width:640px; font-size:17px; color:var(--muted); margin-top:16px; line-height:1.75}
+    .product-list{display:flex; flex-direction:column; gap:14px}
+    .product-row{
+      display:grid; grid-template-columns: 120px minmax(0,280px) minmax(0,1fr) auto; gap:24px; align-items:center;
+      padding:18px 20px; border:1px solid var(--line); border-radius:16px; background:var(--bg-elev);
+      transition:all var(--t);
+    }
+    .product-row:hover{border-color:#556068; background:#191E22; transform:translateY(-2px)}
+    .p-media{width:120px; height:90px; border-radius:10px; overflow:hidden; background:#242A2F; flex-shrink:0}
+    .p-media img{width:100%; height:100%; object-fit:cover; filter:saturate(.1) brightness(.82); transition:all 400ms ease}
+    .product-row:hover .p-media img{filter:saturate(.35) brightness(.9); transform:scale(1.04)}
+    .p-name .num{font-size:11px; font-weight:800; color:var(--accent); letter-spacing:.1em; margin-bottom:8px; display:block}
+    .p-name h3{font-size:22px; line-height:1.25}
+    .p-desc{font-size:15px; color:#B3BDB9; line-height:1.75; max-width:620px}
+    .p-action{padding-left:10px}
+    .p-link{
+      width:52px; height:52px; border-radius:12px; border:1px solid #4A555D; display:grid; place-items:center;
+      color:#fff; transition:all var(--t); font-size:20px;
+    }
+    .product-row:hover .p-link{background:var(--accent); border-color:var(--accent); color:#111}
+    .p-tags{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
+    .tag{font-size:11px; font-weight:700; padding:5px 9px; border-radius:6px; background:#20272C; color:#AAB5B0; border:1px solid #2E373D}
+
+    /* About / split */
+    .about{background:#13171A; border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+    .about-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:56px; align-items:center}
+    .about-visual{position:relative}
+    .about-photo{border-radius:20px; overflow:hidden; aspect-ratio: 5/4; background:#23292E; border:1px solid var(--line)}
+    .about-photo img{width:100%; height:100%; object-fit:cover; filter:saturate(.1) brightness(.78) contrast(1.05)}
+    .about-badge{
+      position:absolute; left:24px; bottom:24px; background:var(--accent); color:#111;
+      padding:16px 20px; border-radius:12px; font-weight:800; font-size:16px; line-height:1.35;
+    }
+    .about-badge span{display:block; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; opacity:.75; margin-bottom:4px}
+    .about-copy .lead{font-size:18px; line-height:1.85; color:#B8C3BE; margin-top:22px; max-width:620px}
+    .stats{margin-top:34px; display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+    .stat{padding:20px 0; border-top:1px solid var(--line)}
+    .stat strong{display:block; font-size:28px; font-weight:800; color:#F2F5F4; margin-bottom:6px}
+    .stat span{font-size:13px; color:var(--muted); line-height:1.6; display:block}
+    .about-actions{margin-top:30px; display:flex; gap:14px; align-items:center; flex-wrap:wrap}
+
+    /* Process */
+    .process-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:20px}
+    .step{padding:28px 24px; border:1px solid var(--line); border-radius:16px; background:var(--bg-elev); min-height:100%}
+    .step-n{font-size:13px; font-weight:800; color:var(--accent); margin-bottom:22px; display:flex; align-items:center; gap:12px}
+    .step-n::after{content:""; height:1px; background:#3A444B; flex:1}
+    .step h3{margin-bottom:10px; font-size:20px}
+    .step p{font-size:14px; color:var(--muted); line-height:1.75}
+
+    /* Contact */
+    .contact{padding-top:0}
+    .contact-box{
+      display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:0;
+      border:1px solid var(--line); border-radius:24px; overflow:hidden; background:var(--bg-elev);
+    }
+    .contact-left{padding:44px 40px; border-right:1px solid var(--line); background:linear-gradient(180deg, #1A1F23 0%, #15191C 100%)}
+    .contact-left .lead{margin-top:18px; color:#B8C3BE; font-size:17px; line-height:1.8; max-width:480px}
+    .contact-channels{margin-top:36px; display:flex; flex-direction:column; gap:20px}
+    .channel{display:flex; gap:16px; align-items:flex-start}
+    .channel-icon{width:44px; height:44px; border-radius:10px; background:#20272C; border:1px solid #333C43; display:grid; place-items:center; color:var(--accent); flex-shrink:0}
+    .channel-icon svg{width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:1.8}
+    .channel .lbl{font-size:12px; color:#8F9A96; font-weight:700; text-transform:uppercase; letter-spacing:.06em; margin-bottom:4px}
+    .channel .val{font-size:17px; font-weight:700; color:#F0F3F2; line-height:1.5}
+    .channel .val a:hover{color:var(--accent)}
+    .contact-right{padding:44px 40px}
+    .contact-right h3{font-size:28px; margin-bottom:8px}
+    .contact-right > p{color:var(--muted); margin-bottom:26px; line-height:1.7}
+    .form-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+    .field{display:flex; flex-direction:column; gap:8px}
+    .field.full{grid-column:span 2}
+    .field label{font-size:13px; font-weight:700; color:#D6DDDA}
+    .field input,.field select,.field textarea{
+      width:100%; padding:14px 16px; border-radius:10px; border:1px solid #3A444B; background:#111518;
+      color:var(--ink); font-size:15px; outline:none; transition:border-color var(--t), box-shadow var(--t);
+    }
+    .field input::placeholder,.field textarea::placeholder{color:#6F7A76}
+    .field input:focus,.field select:focus,.field textarea:focus{border-color:#8A5A4A; box-shadow:0 0 0 4px rgba(255,106,61,.10)}
+    .field select option{background:#161A1E}
+    .field textarea{min-height:120px; resize:vertical}
+    .form-footer{margin-top:22px; display:flex; gap:18px; align-items:center; flex-wrap:wrap}
+    .form-note{font-size:12px; color:#8A9490; line-height:1.7; max-width:340px}
+    .form-note a{text-decoration:underline; text-underline-offset:2px}
+    #formMsg{display:none;margin-top:16px;padding:14px 16px;border-radius:10px;font-weight:600;font-size:14px}
+
+    /* Footer */
+    .site-footer{padding:44px 0 28px; border-top:1px solid var(--line); color:#AAB4AF}
+    .footer-row{display:flex; justify-content:space-between; gap:32px; align-items:flex-start; flex-wrap:wrap}
+    .footer-brand p{margin-top:16px; font-size:14px; line-height:1.8; max-width:360px; color:#8F9A96}
+    .footer-nav{display:flex; gap:48px; flex-wrap:wrap}
+    .footer-nav h4{font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.1em; color:#7F8A86; margin:0 0 14px}
+    .footer-nav ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px}
+    .footer-nav a{font-size:14px; color:#C8D1CD}
+    .footer-nav a:hover{color:#fff}
+    .footer-bottom{margin-top:34px; padding-top:22px; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; font-size:13px; color:#7F8A86}
+    .footer-bottom a{color:#9AA5A1; text-decoration:underline; text-underline-offset:3px}
+
+    /* Responsive */
+    @media (max-width: 1100px){
+      .product-row{grid-template-columns: 100px minmax(0,240px) minmax(0,1fr) auto}
+      .p-name h3{font-size:20px}
+    }
+    @media (max-width: 980px){
+      .nav,.header-cta,.header-phone{display:none}
+      .mobile-phone{display:inline-flex;align-items:center;margin-left:auto;margin-right:4px}
+      .menu-toggle{display:inline-flex}
+      .nav.open{
+        display:flex; position:absolute; top:calc(100% + 1px); left:0; right:0; background:#121619;
+        border-bottom:1px solid var(--line); padding:18px 24px; flex-direction:column; align-items:flex-start; gap:8px;
+      }
+      .nav.open a{padding:10px 0; font-size:16px; display:block}
+      .hero-grid{grid-template-columns:1fr; min-height:auto}
+      .hero-copy{padding:32px 0 10px}
+      .hero-visual{min-height:460px;order:-1}
+      .hero-frame{inset:0}
+      .corner.tl{top:16px; left:16px} .corner.br{bottom:16px; right:16px}
+      .hero-overlay{left:20px; right:20px; bottom:20px}
+      .benefits-grid{grid-template-columns:repeat(2,1fr)}
+      .benefit:nth-child(2){border-right:0}
+      .benefit:nth-child(1),.benefit:nth-child(2){border-bottom:1px solid var(--line)}
+      .product-row{grid-template-columns:100px minmax(0,1fr) auto; gap:16px}
+      .p-desc{grid-column:1 / -1; order:4; padding-left:116px}
+      .about-grid{grid-template-columns:1fr; gap:28px}
+      .process-grid{grid-template-columns:repeat(2,1fr)}
+      .contact-box{grid-template-columns:1fr}
+      .contact-left{border-right:0; border-bottom:1px solid var(--line)}
+    }
+    @media (max-width: 680px){
+      .container{width:min(var(--container), calc(100% - 40px))}
+      .section{padding:72px 0}
+      .hero-visual{min-height:380px}
+      .hero-specs{grid-template-columns:1fr}
+      .spec{border-right:0; border-bottom:1px solid var(--line)}
+      .spec:last-child{border-bottom:0}
+      .benefits-grid{grid-template-columns:1fr}
+      .benefit{border-right:0; border-bottom:1px solid var(--line)}
+      .benefit:last-child{border-bottom:0}
+      .product-row{grid-template-columns:84px minmax(0,1fr); padding:16px}
+      .p-media{width:84px; height:72px}
+      .p-desc{padding-left:0; grid-column:1/-1}
+      .p-action{grid-column:1/-1; padding-left:0}
+      .p-link{width:100%; height:46px}
+      .stats{grid-template-columns:1fr; gap:0}
+      .process-grid{grid-template-columns:1fr}
+      .form-grid{grid-template-columns:1fr}
+      .field.full{grid-column:span 1}
+      .contact-left,.contact-right{padding:28px 22px}
+      .footer-nav{gap:28px}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="#" aria-label="SIDPLUS — на главную">
+        <img src="https://sidplus.ru/upload/CAllcorp3/730/9ay2d1ijofmmerkua2yhwqpyieu6htu2.png" alt="SIDPLUS" style="height:44px;width:auto;display:block;filter:brightness(0) invert(1) opacity(.92);">
+      </a>
+      <a class="mobile-phone" href="tel:88007007759">8 800 700-77-59</a>
+
+      <nav class="nav" id="mainNav" aria-label="Главное меню">
+        <a href="#products">Решения</a>
+        <a href="#about">О компании</a>
+        <a href="#process">Как работаем</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+
+      <div class="header-right">
+        <div class="header-phone">
+          <a href="tel:88007007759">8 800 700-77-59</a>
+          <small>Бесплатно по России</small>
+        </div>
+        <div class="header-cta">
+          <a class="btn btn-primary" href="#contact">Рассчитать проект</a>
+        </div>
+        <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow">Официальный дистрибьютор SHTROMAT</div>
+        <h1>Скоростные ворота.<br><span style="color:var(--accent)">Точный</span> подбор.</h1>
+        <p class="lead">ПВХ-ворота для производств, складов, автомоек и холодильных камер. Подбираем конфигурацию под проём и режим работы, поставляем и сопровождаем по всей России.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">Получить расчёт</a>
+          <a class="btn btn-ghost" href="#products">Каталог решений</a>
+        </div>
+        <div class="hero-specs">
+          <div class="spec">
+            <div class="k">Линейка</div>
+            <div class="v">SHTROMAT <span>5</span> серий</div>
+          </div>
+          <div class="spec">
+            <div class="k">Формат</div>
+            <div class="v">Под ключ</div>
+          </div>
+          <div class="spec">
+            <div class="k">География</div>
+            <div class="v">Вся Россия</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-frame">
+          <img src="https://sidplus.ru/upload/iblock/bde/u701ib7jczbyxqydbtxpktr1k24hxjjb.jpg" alt="Промышленный объект и ворота" fetchpriority="high" decoding="async">
+        </div>
+        <span class="corner tl" aria-hidden="true"></span>
+        <span class="corner br" aria-hidden="true"></span>
+        <div class="hero-overlay">
+          <div class="hero-tag"><span class="dot"></span>Подбор конфигурации за 1 день</div>
+          <div class="hero-panel">
+            <div class="label">Рабочие среды</div>
+            <div class="big">Цех · Холод · Мойка <span>·</span> Ангар</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits strip -->
+  <div class="benefits">
+    <div class="container benefits-grid">
+      <div class="benefit">
+        <div class="benefit-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h11v8H4zM15 10h3l2 2v3h-5z"/><circle cx="8" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></svg></div>
+        <div><h4>Поставка по РФ</h4><p>Отгрузка оборудования и комплектующих на ваш объект.</p></div>
+      </div>
+      <div class="benefit">
+        <div class="benefit-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.66 5.66L3 18l3 3 6.04-6.04a4 4 0 0 0 5.66-5.66l-3 3-2.7-2.7z"/></svg></div>
+        <div><h4>Монтаж и запуск</h4><p>Помогаем с установкой и вводом в эксплуатацию.</p></div>
+      </div>
+      <div class="benefit">
+        <div class="benefit-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 7.4 8 9 4.6-1.6 8-4 8-9V6z"/><path d="m9 12 2 2 4-5"/></svg></div>
+        <div><h4>Гарантия и сервис</h4><p>Сопровождение и обслуживание после покупки.</p></div>
+      </div>
+      <div class="benefit">
+        <div class="benefit-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M6 12h12M9 17h6"/></svg></div>
+        <div><h4>Подбор под задачу</h4><p>Проём, интенсивность цикла, климат и среда — всё учтём.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Products -->
+  <section class="section" id="products">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Решения SHTROMAT</div>
+          <h2>Подберите ворота<br>под вашу задачу</h2>
+          <p>Пять конфигураций для типовых сценариев — от влажной среды автомойки до холодильной камеры и широких ангарных проёмов.</p>
+        </div>
+        <a class="btn btn-ghost" href="#contact">Получить консультацию</a>
+      </div>
+
+      <div class="product-list">
+        <a class="product-row" href="#contact">
+          <div class="p-media"><img src="https://sidplus.ru/upload/iblock/2b5/yxxc126911bevyp74yi9rz9bxev3cvfy.png" alt="Ворота для производства" loading="lazy" decoding="async"></div>
+          <div class="p-name">
+            <span class="num">01 / ПРОИЗВОДСТВО</span>
+            <h3>Ворота для производства</h3>
+            <div class="p-tags"><span class="tag">интенсивный цикл</span><span class="tag">цеха</span></div>
+          </div>
+          <p class="p-desc">Разделяют зоны и сохраняют температуру при частом движении персонала и техники. Быстрый цикл снижает потери тепла и пыли.</p>
+          <div class="p-action"><div class="p-link" aria-hidden="true">→</div></div>
+        </a>
+
+        <a class="product-row" href="#contact">
+          <div class="p-media"><img src="https://sidplus.ru/upload/iblock/bd6/30oa72j0uahqjildn9ukt3ymfky5l73k.png" alt="Ворота для холодильных камер" loading="lazy" decoding="async"></div>
+          <div class="p-name">
+            <span class="num">02 / ХОЛОД</span>
+            <h3>Для холодильных камер</h3>
+            <div class="p-tags"><span class="tag">температурный режим</span><span class="tag">склады</span></div>
+          </div>
+          <p class="p-desc">Минимизируют потери холода при погрузке. Помогают снизить нагрузку на холодильное оборудование и стабилизировать режим.</p>
+          <div class="p-action"><div class="p-link" aria-hidden="true">→</div></div>
+        </a>
+
+        <a class="product-row" href="#contact">
+          <div class="p-media"><img src="https://sidplus.ru/upload/iblock/19f/g3vjf0kh2fj0w7gaccbxbw1pc3bemi94.png" alt="Ворота для автомойки" loading="lazy" decoding="async"></div>
+          <div class="p-name">
+            <span class="num">03 / АВТОМОЙКА</span>
+            <h3>Для автомойки</h3>
+            <div class="p-tags"><span class="tag">влага и химия</span><span class="tag">частые циклы</span></div>
+          </div>
+          <p class="p-desc">Рассчитаны на влажную среду и агрессивную химию. Удобны там, где ворота открываются десятки раз в день.</p>
+          <div class="p-action"><div class="p-link" aria-hidden="true">→</div></div>
+        </a>
+
+        <a class="product-row" href="#contact">
+          <div class="p-media"><img src="https://sidplus.ru/upload/iblock/162/afzzgo2qxt0aki29q8ukddimpzixg5y7.png" alt="Усиленные ворота больших размеров" loading="lazy" decoding="async"></div>
+          <div class="p-name">
+            <span class="num">04 / БОЛЬШИЕ ПРОЁМЫ</span>
+            <h3>Усиленные, большие размеры</h3>
+            <div class="p-tags"><span class="tag">усиленная конструкция</span></div>
+          </div>
+          <p class="p-desc">Для широких проёмов и ветровых нагрузок. Повышенная жёсткость конструкции и стабильная работа на крупных объектах.</p>
+          <div class="p-action"><div class="p-link" aria-hidden="true">→</div></div>
+        </a>
+
+        <a class="product-row" href="#contact">
+          <div class="p-media"><img src="https://sidplus.ru/upload/iblock/d17/8lzf40bgro1j9bbr6np7pveu71ndipx3.png" alt="Ангарные ворота" loading="lazy" decoding="async"></div>
+          <div class="p-name">
+            <span class="num">05 / АНГАРЫ</span>
+            <h3>Ангарные ворота</h3>
+            <div class="p-tags"><span class="tag">склады</span><span class="tag">техника</span></div>
+          </div>
+          <p class="p-desc">Практичное решение для ангаров и складов с интенсивным движением техники. Надёжность в ежедневной эксплуатации.</p>
+          <div class="p-action"><div class="p-link" aria-hidden="true">→</div></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section about" id="about">
+    <div class="container about-grid">
+      <div class="about-visual">
+        <div class="about-photo">
+          <img src="https://sidplus.ru/upload/iblock/14a/6q5vopq3cklc1gptiusyauo3jcb9ma3q.jpg" alt="Скоростные ворота SHTROMAT" loading="lazy" decoding="async">
+        </div>
+        <div class="about-badge">
+          <span>Официальный дистрибьютор</span>
+          SHTROMAT
+        </div>
+      </div>
+      <div class="about-copy">
+        <div class="eyebrow">О компании</div>
+        <h2>Поставляем системы,<br>которые работают</h2>
+        <p class="lead">SIDPLUS — поставщик скоростных ПВХ-ворот SHTROMAT для промышленных предприятий, автомоек, логистических комплексов и холодильных складов. Подбираем конфигурацию под реальный режим эксплуатации, а не продаём «типовой комплект».</p>
+
+        <div class="stats">
+          <div class="stat">
+            <strong>5</strong>
+            <span>типов решений под разные задачи</span>
+          </div>
+          <div class="stat">
+            <strong>Под ключ</strong>
+            <span>подбор, поставка, монтаж, сервис</span>
+          </div>
+          <div class="stat">
+            <strong>РФ</strong>
+            <span>работаем с объектами по всей России</span>
+          </div>
+        </div>
+
+        <div class="about-actions">
+          <a class="btn btn-primary" href="#contact">Обсудить задачу</a>
+          <span class="muted" style="font-size:14px;">Екатеринбург · доставка по России</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="section" id="process">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Как мы работаем</div>
+          <h2>От замера до сервиса</h2>
+          <p>Простой прозрачный процесс — вы понимаете, что получаете, в какие сроки и за какие деньги.</p>
+        </div>
+      </div>
+      <div class="process-grid">
+        <div class="step">
+          <div class="step-n">01</div>
+          <h3>Заявка и вводные</h3>
+          <p>Уточняем проём, режим работы, среду и задачу. Можно по фото/чертежу или с выездом.</p>
+        </div>
+        <div class="step">
+          <div class="step-n">02</div>
+          <h3>Подбор и расчёт</h3>
+          <p>Предлагаем конфигурацию SHTROMAT под ваш объект, считаем стоимость и сроки.</p>
+        </div>
+        <div class="step">
+          <div class="step-n">03</div>
+          <h3>Поставка и монтаж</h3>
+          <p>Отгружаем оборудование, организуем монтаж и ввод в эксплуатацию.</p>
+        </div>
+        <div class="step">
+          <div class="step-n">04</div>
+          <h3>Гарантия и сервис</h3>
+          <p>Остаёмся на связи после запуска: обслуживание, поддержка, консультации.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section contact" id="contact">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Контакты</div>
+          <h2>Рассчитаем решение<br>для вашего объекта</h2>
+        </div>
+      </div>
+
+      <div class="contact-box">
+        <div class="contact-left">
+          <h3 style="font-size:26px">Расскажите о задаче</h3>
+          <p class="lead">Подберём модель, комплектацию и подскажем по монтажу. Перезвоним в течение 10 минут в рабочее время.</p>
+
+          <div class="contact-channels">
+            <div class="channel">
+              <div class="channel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 5.17 12.8 19.8 19.8 0 0 1 2.11 4.14 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.98.72 2.92a2 2 0 0 1-.45 2.11L8.1 10a16 16 0 0 0 5.9 5.9l1.27-1.27a2 2 0 0 1 2.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0 1 22 16.9z"/></svg></div>
+              <div>
+                <div class="lbl">Телефон</div>
+                <div class="val"><a href="tel:88007007759">8 800 700-77-59</a><br><a href="tel:89022561994" style="font-size:15px;color:#C8D1CD">+7 902 256-19-94</a></div>
+              </div>
+            </div>
+            <div class="channel">
+              <div class="channel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z" fill="none"/><path d="m22 6-10 7L2 6"/><path d="M2 6h20v12H2z"/></svg></div>
+              <div>
+                <div class="lbl">Почта</div>
+                <div class="val"><a href="mailto:bsvorota@mail.ru">bsvorota@mail.ru</a></div>
+              </div>
+            </div>
+            <div class="channel">
+              <div class="channel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-5.4 7-11.2A7 7 0 0 0 5 10.8C5 16.6 12 22 12 22z"/><circle cx="12" cy="10" r="2.7"/></svg></div>
+              <div>
+                <div class="lbl">Офис</div>
+                <div class="val">Екатеринбург, ул. Марата 17, офис 406<br><span style="font-size:14px;color:#9AA5A1;font-weight:500">Пн–Пт: 9:00–18:00</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-right">
+          <h3>Заявка на расчёт</h3>
+          <p>Заполните форму — подготовим предложение под ваш проём.</p>
+          <form id="leadForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="name">Ваше имя *</label>
+                <input id="name" name="name" type="text" autocomplete="name" placeholder="Иван" required>
+              </div>
+              <div class="field">
+                <label for="phone">Телефон *</label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required>
+              </div>
+              <div class="field full">
+                <label for="task">Тип объекта</label>
+                <select id="task" name="task">
+                  <option value="">Выберите вариант</option>
+                  <option>Производство / цех</option>
+                  <option>Холодильная камера / склад</option>
+                  <option>Автомойка</option>
+                  <option>Большой проём / ангар</option>
+                  <option>Другое</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="comment">Комментарий</label>
+                <textarea id="comment" name="comment" placeholder="Размер проёма, город, особенности объекта"></textarea>
+              </div>
+            </div>
+            <div class="form-footer">
+              <button type="submit" class="btn btn-primary">Отправить заявку</button>
+              <div class="form-note">Нажимая кнопку, вы соглашаетесь на <a href="#">обработку персональных данных</a>.</div>
+            </div>
+            <div id="formMsg"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-row">
+        <div class="footer-brand">
+          <a class="brand" href="#" aria-label="SIDPLUS">
+            <img src="https://sidplus.ru/upload/CAllcorp3/730/9ay2d1ijofmmerkua2yhwqpyieu6htu2.png" alt="SIDPLUS" style="height:44px;width:auto;display:block;filter:brightness(0) invert(1) opacity(.9);">
+          </a>
+          <p>Официальный дистрибьютор SHTROMAT. Скоростные ПВХ-ворота для промышленности, складов, автомоек и холодильных камер.</p>
+        </div>
+        <div class="footer-nav">
+          <div>
+            <h4>Решения</h4>
+            <ul>
+              <li><a href="#products">Для производства</a></li>
+              <li><a href="#products">Для холодильных камер</a></li>
+              <li><a href="#products">Для автомойки</a></li>
+              <li><a href="#products">Большие проёмы</a></li>
+              <li><a href="#products">Ангарные ворота</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Компания</h4>
+            <ul>
+              <li><a href="#about">О компании</a></li>
+              <li><a href="#process">Как работаем</a></li>
+              <li><a href="#contact">Контакты</a></li>
+              <li><a href="#">Политика конфиденциальности</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Связь</h4>
+            <ul>
+              <li><a href="tel:88007007759" style="color:#fff;font-weight:700">8 800 700-77-59</a></li>
+              <li><a href="mailto:bsvorota@mail.ru">bsvorota@mail.ru</a></li>
+              <li><a href="#contact">Екатеринбург, ул. Марата 17, оф. 406</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 SIDPLUS. Все права защищены.</div>
+        <div><a href="#">Политика конфиденциальности</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      const toggle = document.getElementById('menuToggle');
+      const nav = document.getElementById('mainNav');
+      if(!toggle || !nav) return;
+      toggle.addEventListener('click', function(){
+        const open = nav.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      nav.querySelectorAll('a').forEach(function(a){
+        a.addEventListener('click', function(){ nav.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); });
+      });
+    })();
+    (function(){
+      const form = document.getElementById('leadForm');
+      const msg = document.getElementById('formMsg');
+      if(!form) return;
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        const name = form.name.value.trim();
+        const phone = form.phone.value.trim();
+        if(!name || !phone){
+          msg.style.display='block'; msg.style.background='#3A1F1C'; msg.style.color='#FFB4A6';
+          msg.textContent='Укажите имя и телефон, чтобы мы могли связаться с вами.';
+          return;
+        }
+        msg.style.display='block'; msg.style.background='#1E3322'; msg.style.color='#BFE3A8';
+        msg.textContent='Спасибо! Заявка принята (демо). Подключите форму к почте/CRM для реальной отправки.';
+        form.reset();
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="348" viewBox="0 0 540 348">
+	<title>Замер проёма со стороны помещения</title>
+	<defs>
+		<pattern id="section" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
+			<path d="M0 0v5" fill="none" stroke="#71808b" stroke-width="1"/>
+		</pattern>
+		<pattern id="panels" width="39" height="320" patternUnits="userSpaceOnUse">
+			<path d="M0 0v320m4 0V0" fill="none" stroke="#9eabb4" stroke-width=".8"/>
+		</pattern>
+		<marker id="tip" viewBox="0 0 9 7" markerWidth="7" markerHeight="7" refX="8" refY="3.5" orient="auto-start-reverse">
+			<path d="M0 0l9 3.5L0 7l2-3.5Z" fill="#dc460e"/>
+		</marker>
+	</defs>
+	<g stroke-linejoin="round" fill="none">
+		<path d="M14 305 56 269h427l43 36Z" fill="#dee4e7"/>
+		<path d="M35 35h470v251H35z" fill="#edf1f3"/>
+		<path d="M35 35h470v251H35z" fill="url(#panels)"/>
+		<path d="M35 35h470v251H35ZM23 302h494" stroke="#6b7983" stroke-width="1.4"/>
+		<path d="M35 35 10 8v318l25-40ZM505 35l25-27v318l-25-40Z" fill="#d0d8dd" stroke="#71808b" stroke-width="1.2"/>
+		<path d="M10 8h520l-25 27H35Z" fill="#e1e6e9" stroke="#71808b" stroke-width="1.2"/>
+		<path d="M14 12h512v307l-6-10V18H20v291l-6 10Z" fill="url(#section)" stroke="#77848e"/>
+		<path d="M119 286V81h302v205" fill="#c6d1d8" stroke="#344653" stroke-width="1.6"/>
+		<path d="M129 286V91h282v195" fill="white" stroke="#253744" stroke-width="2.1"/>
+		<path d="m129 91 17 18h248l17-18M146 109v162l-17 15M394 109v162l17 15" stroke="#75838c" stroke-width="1.1"/>
+		<path d="M146 271h248M129 286h282" stroke="#87949d"/>
+		<path d="M129 91v195l17-15V109Zm0 0h282l-17 18H146Zm282 0v195l-17-15V109Z" fill="url(#section)" opacity=".68"/>
+		<path d="M35 286h94m282 0h94M10 326l25-40m470 0 25 40" stroke="#344653" stroke-width="1.7"/>
+		<path d="m95 321 27-29m323 29-27-29M48 311h444M64 35v251m410-251v251" stroke="#9eabb4" stroke-width=".8"/>
+		<path d="M270 65v232M97 188.5h346" stroke="#a2afb8" stroke-dasharray="14 5 2 5"/>
+		<g stroke="#dc460e" stroke-width="1.65" marker-start="url(#tip)" marker-end="url(#tip)">
+			<path d="M131 227h278"/>
+			<path d="M178 93v191"/>
+			<path d="M37 163h90"/>
+			<path d="M413 163h90"/>
+			<path d="M313 37v52"/>
+		</g>
+		<path d="M35 155v16m94-16v16m0 47v18m282-18v18m0-81v16m94-16v16M169 91h18m-18 195h18M304 35h18m-18 56h18" stroke="#dc460e" stroke-width="1.6"/>
+	</g>
+	<g font-family="Arial, sans-serif" font-weight="bold" font-size="21" fill="#b33506" text-anchor="middle">
+		<text x="81" y="152">L</text>
+		<text x="458" y="152">R</text>
+		<text x="270" y="217" stroke="white" stroke-width="4" paint-order="stroke">B</text>
+		<text x="198" y="195" stroke="white" stroke-width="4" paint-order="stroke">H</text>
+		<text x="333" y="70">h</text>
+	</g>
+</svg>
